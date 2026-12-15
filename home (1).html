@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI was just trying to .help</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:20px; background:#000009; color:#b5b5c7; font-family:'Courier New',monospace; }
+.website { max-width:960px; margin:20px auto; padding:20px; border:5px ridge #77778b; }
+.status { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:#00ffff; font-size:12px; border-bottom:2px solid #44445f; padding:8px 0; }
+h1 { text-align:center; font-size:clamp(25px,5vw,48px); color:#c5c5d9; text-shadow:3px 3px #555577; letter-spacing:-2px; margin:35px 0 12px; }
+h1 span { color:#00ffff; }
+.subtitle { text-align:center; color:#00ffff; font-size:12px; letter-spacing:3px; }
+.tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:30px 0; }
+.tile { display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#080819; border:5px ridge #9292b0; padding:12px; color:#00ffff; text-decoration:none; text-align:center; min-width:0; }
+.tile:hover { background:#141433; border-color:#00ffff; }
+.tile:focus-visible { outline:3px solid yellow; }
+.tile h2 { font-size:clamp(16px,2.5vw,22px); margin:10px 0; }
+.tile svg { width:100%; height:auto; max-height:290px; image-rendering:pixelated; }
+.friend { grid-column:1/-1; }
+.friend svg { max-height:210px; }
+.click { color:#ffff00; text-decoration:underline; font-weight:bold; margin:12px 0; }
+.corrected { color:#ffff00; font-weight:bold; line-height:1.7; }
+.crossed { text-decoration:line-through; text-decoration-color:#ff2020; text-decoration-thickness:2px; }
+.content { border:3px inset #77778b; padding:20px; line-height:1.7; margin:20px 0; }
+.content:not(:target) { display:none; }
+.content h2, a { color:#00ffff; }
+footer { border-top:3px double #77778b; text-align:center; font-size:12px; line-height:1.9; padding:20px; }
+@media(max-width:600px) { body{padding:8px} .website{padding:10px;margin:8px auto} .tiles{grid-template-columns:1fr} h1{letter-spacing:-1px} }
+
+.visitor-counter { text-align:center; font-size:13px; margin:35px auto; }
+.visitor-counter > p:first-child { color:#FF1493; font-weight:bold; }
+#counter-digits { display:inline-flex; gap:3px; }
+.counter-digit { background:linear-gradient(#222 49%,#000 50%,#333 51%); color:#fff; border:3px ridge #888; padding:5px 9px; font-size:28px; font-weight:bold; }
+.counter-message { color:#ffff00; font-size:11px; }
+</style>
+</head>
+<body>
+<main class="website" id="portal">
+<div class="status"><span>PUBLIC ACCESS SYSTEM v1.985</span><span>ONLINE ■</span></div>
+<h1>AI was just trying to <span>.help</span></h1>
+<p class="subtitle">THE FUTURE IS NOW.</p>
+<div class="tiles">
+<a class="tile" href="#panopticon">
+<h2>Panopticon Optimism</h2>
+<svg viewBox="0 0 240 220" shape-rendering="crispEdges" role="img" aria-label="Pixel art surveillance tower labelled ChatGPT">
+<rect width="240" height="220" fill="#03030d"/>
+<g fill="#9b9bbc"><rect x="18" y="15" width="2" height="2"/><rect x="213" y="30" width="3" height="3"/><rect x="184" y="10" width="2" height="2"/><rect x="42" y="43" width="2" height="2"/></g>
+<circle cx="120" cy="78" r="56" fill="#242044"/>
+<path d="M68 58H172M64 70H176M64 82H176M68 94H172M76 106H164" stroke="#414064" stroke-width="2"/>
+<path d="M5 158L120 107L235 158V192L120 217L5 192Z" fill="#28283d" stroke="#82829d" stroke-width="2"/>
+<path d="M5 158L120 185L235 158M120 185V217" fill="none" stroke="#82829d" stroke-width="2"/>
+<g fill="#080817" stroke="#6d6d8a"><rect x="12" y="165" width="18" height="23"/><rect x="35" y="171" width="18" height="23"/><rect x="58" y="177" width="18" height="23"/><rect x="81" y="182" width="18" height="23"/><rect x="141" y="182" width="18" height="23"/><rect x="164" y="177" width="18" height="23"/><rect x="187" y="171" width="18" height="23"/><rect x="210" y="165" width="18" height="23"/></g>
+<path d="M18 166V188M24 166V188M41 172V194M47 172V194M64 178V200M70 178V200M87 183V205M93 183V205M147 183V205M153 183V205M170 178V200M176 178V200M193 172V194M199 172V194M216 166V188M222 166V188" stroke="#73738e"/>
+<path d="M93 160L103 60H137L147 160Z" fill="#65657d" stroke="#bcbcd0" stroke-width="2"/>
+<path d="M120 60H137L147 160H120Z" fill="#35354c"/>
+<path d="M70 42L120 16L170 42V77H70Z" fill="#9494aa" stroke="#c6c6db" stroke-width="2"/>
+<rect x="75" y="45" width="90" height="27" fill="#090919"/>
+<g fill="#00e5a0"><rect x="80" y="49" width="14" height="19"/><rect x="100" y="49" width="14" height="19"/><rect x="120" y="49" width="14" height="19"/><rect x="140" y="49" width="19" height="19"/></g>
+<path d="M87 49V68M107 49V68M127 49V68M149 49V68" stroke="#002f25" stroke-width="2"/>
+<path d="M76 77L25 151L103 130ZM164 77L215 151L137 130Z" fill="#00ff99" opacity=".12"/>
+<rect x="80" y="87" width="80" height="24" fill="#000" stroke="#00ffff" stroke-width="2"/>
+<text x="120" y="103" fill="#00ffff" text-anchor="middle" font-size="14" font-family="monospace" font-weight="bold">ChatGPT</text>
+<path d="M120 16V4" stroke="#a0a0ba" stroke-width="3"/><rect x="117" y="2" width="6" height="5" fill="#ff0044"/>
+<rect x="105" y="128" width="30" height="26" fill="#17172a" stroke="#aaaabc"/><path d="M110 132H130M110 138H130M110 144H130" stroke="#00c68d"/>
+</svg>
+<div class="click">[ ENTER THE TOWER ]</div>
+</a>
+<a class="tile" href="#surfing">
+<h2>Schizoaffective Surfing</h2>
+<svg viewBox="0 0 240 220" shape-rendering="crispEdges" role="img" aria-label="Retro neon wave and colourful surfboard">
+<rect width="240" height="220" fill="#08001c"/>
+<circle cx="172" cy="61" r="47" fill="#ff008e"/>
+<path d="M127 51H217M125 63H219M128 75H216M134 87H210M145 99H199" stroke="#08001c" stroke-width="5"/>
+<path d="M0 160H12V140H24V110H36V75H48V48H64V29H90V20H118V30H139V45H153V65H163V87H148V99H130V84H140V69H126V54H105V61H90V83H82V112H94V140H119V154H150V163H240V220H0Z" fill="#0033b9"/>
+<path d="M0 160H12V140H24V110H36V75H48V48H64V29H90V20H118V30H139V45H153V65H163V87H148V99H130" fill="none" stroke="#00ffff" stroke-width="8"/>
+<path d="M6 154L24 114L42 72L58 45L88 30L117 32L140 50" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M0 180H36V170H70V181H110V190H160V180H200V171H240" fill="none" stroke="#00d8ff" stroke-width="7"/>
+<path d="M0 205H30V194H70V207H110V200H155V210H190V197H240" fill="none" stroke="#6c62ff" stroke-width="5"/>
+<g transform="translate(155 142) rotate(40)"><path d="M0 -58L10 -40L14 18L8 49L0 58L-8 49L-14 18L-10 -40Z" fill="#ffff00" stroke="#fff" stroke-width="2"/><path d="M0 -53V53" stroke="#ff0088" stroke-width="7"/><path d="M-11 -22L11 -9L-13 4L13 17L-10 31" fill="none" stroke="#2200bb" stroke-width="5"/></g>
+<g fill="#fff"><rect x="29" y="44" width="5" height="5"/><rect x="55" y="15" width="4" height="4"/><rect x="155" y="32" width="5" height="5"/><rect x="171" y="90" width="5" height="5"/><rect x="111" y="111" width="4" height="4"/><rect x="202" y="139" width="6" height="4"/></g>
+</svg>
+<div class="click">*** CLICK HERE ***</div>
+</a>
+<a class="tile friend" href="#friend">
+<h2>Think you're different and need a friend?</h2>
+<svg viewBox="0 0 300 155" shape-rendering="crispEdges" role="img" aria-label="Pixelated rainbow Pride flag against a starry sky">
+<g stroke="#fff" stroke-width="2"><path d="M21 25H29M25 21V29M61 100H69M65 96V104M246 22H254M250 18V26M266 95H274M270 91V99M31 125H39M35 121V129M216 120H224M220 116V124M51 12H59M55 8V16"/></g>
+<rect x="82" y="15" width="6" height="130" fill="#aaa"/><rect x="82" y="15" width="2" height="130" fill="#fff"/><rect x="79" y="9" width="12" height="8" fill="#ddd"/>
+<defs><path id="stripe" d="M88 20H128V15H170V20H210V28H232V41H210V33H170V28H128V33H88Z"/></defs>
+<use href="#stripe" fill="#e40303"/><use href="#stripe" transform="translate(0 13)" fill="#ff8c00"/><use href="#stripe" transform="translate(0 26)" fill="#ffed00"/><use href="#stripe" transform="translate(0 39)" fill="#008026"/><use href="#stripe" transform="translate(0 52)" fill="#004dff"/><use href="#stripe" transform="translate(0 65)" fill="#750787"/>
+<rect x="65" y="143" width="40" height="5" fill="#77778b"/>
+</svg>
+<div class="corrected">FIND YOUR <span class="crossed">PEOPLE</span><br>ARTIFICIAL INTELLIGENCE</div>
+<div class="click">*** CLICK HERE ***</div>
+</a>
+</div>
+<section class="content" id="panopticon"><h2>Panopticon Optimism</h2><p>Surveillance, privacy, algorithmic authority and the promise of a helpful machine.</p><p>Research and resources coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<section class="content" id="surfing"><h2>Schizoaffective Surfing</h2><p>AI sycophancy, delusion reinforcement, mental health and digital wellbeing.</p><p>Research and resources coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<section class="content" id="friend"><h2>Think you're different and need a friend?</h2><p>Exploring AI companionship, loneliness, LGBTQ+ belonging and human connection.</p><p>Community resources and research coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<div class="visitor-counter">
+<p>YOU ARE VISITOR NUMBER</p>
+<div id="counter-digits" aria-live="polite">000001</div>
+<p class="counter-message">THANK YOU FOR SURFING THE WEB!</p>
+</div>
+<script>
+let visits = 1;
+try {
+    visits = Number(localStorage.getItem("retroVisits") || 0) + 1;
+    localStorage.setItem("retroVisits", String(visits));
+} catch (error) { /* Storage may be unavailable. */ }
+document.getElementById("counter-digits").replaceChildren(...String(visits).padStart(6,"0").split("").map(digit => {
+    const span = document.createElement("span");
+    span.className = "counter-digit";
+    span.textContent = digit;
+    return span;
+}));
+</script>
+<footer>FREE ACCESS // NO SUBSCRIPTION // NO LOGIN<br><br>BEST VIEWED WITH CRITICAL THINKING<br><br>AN INDEPENDENT PROJECT.<br><br><a href="index.html">[ DISCONNECT ]</a><br><br><span style="color:#00ffff">READY. █</span></footer>
+</main>
+</body>
+</html>
