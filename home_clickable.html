@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI was just trying to .help</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:20px; background:#000009; color:#b5b5c7; font-family:'Courier New',monospace; }
+.website { max-width:960px; margin:20px auto; padding:20px; border:5px ridge #77778b; }
+.status { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:#00ffff; font-size:12px; border-bottom:2px solid #44445f; padding:8px 0; }
+h1 { text-align:center; font-size:clamp(25px,5vw,48px); color:#c5c5d9; text-shadow:3px 3px #555577; letter-spacing:-2px; margin:35px 0 12px; }
+h1 span { color:#00ffff; }
+.subtitle { text-align:center; color:#00ffff; font-size:12px; letter-spacing:3px; }
+.tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:30px 0; }
+.tile { display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:#080819; border:5px ridge #9292b0; padding:12px; color:#00ffff; text-decoration:none; text-align:center; min-width:0; }
+.tile:hover { background:#141433; border-color:#00ffff; }
+.tile:focus-visible { outline:3px solid yellow; }
+.tile h2 { font-size:clamp(16px,2.5vw,22px); margin:10px 0; }
+.tile svg { width:100%; height:auto; max-height:290px; image-rendering:pixelated; }
+.friend { grid-column:auto; }
+.friend svg { max-height:210px; }
+.click { color:#ffff00; text-decoration:underline; font-weight:bold; margin:12px 0; }
+.corrected { color:#ffff00; font-weight:bold; line-height:1.7; }
+.crossed { text-decoration:line-through; text-decoration-color:#ff2020; text-decoration-thickness:2px; }
+.content { border:3px inset #77778b; padding:20px; line-height:1.7; margin:20px 0; }
+.content:not(:target) { display:none; }
+.content h2, a { color:#00ffff; }
+footer { border-top:3px double #77778b; text-align:center; font-size:12px; line-height:1.9; padding:20px; }
+@media(max-width:600px) { body{padding:8px} .website{padding:10px;margin:8px auto} .tiles{grid-template-columns:1fr} h1{letter-spacing:-1px} }
+
+.visitor-counter { text-align:center; font-size:13px; margin:35px auto; }
+.visitor-counter > p:first-child { color:#FF1493; font-weight:bold; }
+#counter-digits { display:inline-flex; gap:3px; }
+.counter-digit { background:linear-gradient(#222 49%,#000 50%,#333 51%); color:#fff; border:3px ridge #888; padding:5px 9px; font-size:28px; font-weight:bold; }
+.counter-message { color:#ffff00; font-size:11px; }
+.violence { background:#080812; }
+.violence h2, .violence .click, .violence small { font-family:Arial,sans-serif; }
+.violence .click { text-decoration:none; font-size:14px; margin:12px 0 6px; }
+.violence small { color:#b5b5c7; }
+.violence svg { max-height:none; }
+
+.project-note { border:3px ridge #9292b0; background:#080819; padding:12px 18px; margin:0 0 20px; font-size:14px; line-height:1.55; }
+.project-note h2 { color:#00ffff; font-size:17px; margin:0 0 8px; text-align:center; }
+.project-note h3 { color:#ffff00; font-size:14px; margin:8px 0; }
+.project-note blockquote { margin:8px 0; color:#e0e0ed; font-style:italic; }
+.project-note p { margin:8px 0 0; }
+
+.project-link { text-align:center; font-size:20px; margin:28px 0; }
+.who-wordart {
+  color:#ff1493;
+  font-family:Impact,"Arial Black",sans-serif;
+  font-size:clamp(38px,8vw,64px);
+  font-style:italic;
+  text-align:center;
+  letter-spacing:2px;
+  -webkit-text-stroke:1px #ff85d5;
+  text-shadow:2px 2px 0 #98004f,4px 4px 0 #98004f,6px 6px 0 #00ffff,8px 8px 0 #520070;
+  animation:wordart-wobble 2s ease-in-out infinite;
+}
+@keyframes wordart-wobble {
+  0%,100% { transform:translateY(0) rotate(-3deg) skewX(-8deg); }
+  50% { transform:translateY(-6px) rotate(3deg) skewX(-8deg); }
+}
+@media(prefers-reduced-motion:reduce) { .who-wordart { animation:none; } }
+
+/* Neon night express: the entire platform is a clickable link. */
+.project-link { margin:34px 0; }
+.express-track {
+  position:relative; display:block; overflow:hidden; isolation:isolate;
+  height:156px; text-decoration:none; text-align:left;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#ffff0010 4px),linear-gradient(115deg,#090b13,#18202b 55%,#070910);
+  border-top:2px solid #ffe500; border-bottom:2px solid #ffe500;
+  box-shadow:0 0 22px #ffe50022,inset 0 -22px 28px #0009;
+}
+.express-track::before {
+  content:""; position:absolute; left:0; right:0; bottom:32px; height:3px;
+  background:#ffe500; box-shadow:0 5px #55502b,0 10px #242931,0 0 15px #ffe500;
+}
+.express-label,.express-platform {
+  position:absolute; left:14px; right:14px; color:#ffe500;
+  font:10px/1.4 'Courier New',monospace; letter-spacing:2px;
+}
+.express-label { top:10px; display:flex; justify-content:space-between; gap:8px; }
+.express-platform { bottom:8px; color:#a5a99a; font-size:9px; }
+.express-train {
+  position:absolute; top:42px; left:0; width:94%; height:64px;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:8px 30px 8px 18px; color:#ffe500;
+  background:linear-gradient(180deg,#ffe500 0 5px,#202730 5px 10px,#0a1019 10px 48px,#aaa126 48px 52px,#272e35 52px);
+  clip-path:polygon(0 0,92% 0,100% 70%,98% 100%,0 100%,2% 50%);
+  filter:drop-shadow(0 0 8px #ffe50088);
+  animation:night-express 6s linear infinite;
+}
+.express-title {
+  font-family:Impact,'Arial Black',sans-serif; font-style:italic;
+  font-size:clamp(14px,3.5vw,31px); text-transform:uppercase; letter-spacing:1px;
+  text-shadow:2px 0 #ff6900,0 0 10px #ffe50088;
+}
+.express-number { font:bold 18px monospace; color:#9ba7b6; border-right:2px solid #ffe500; padding-right:10px; }
+.express-arrow { color:#fff9aa; font-size:22px; }
+.express-track:hover .express-train,.express-track:focus-visible .express-train {
+  animation:none; transform:translateX(3%);
+}
+.express-track:hover { background-color:#292613; box-shadow:0 0 25px #ffe50055; }
+.express-track:focus-visible { outline:3px solid #00ffff; outline-offset:5px; }
+@keyframes night-express {
+  0% { transform:translateX(-110%); }
+  17% { transform:translateX(3%); }
+  66% { transform:translateX(3%); }
+  84%,100% { transform:translateX(115%); }
+}
+@media(max-width:480px) {
+  .express-train { gap:6px; padding-left:12px; padding-right:22px; }
+  .express-number { font-size:12px; padding-right:6px; }
+  .express-arrow { font-size:14px; }
+  .express-label { letter-spacing:1px; font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .express-train { animation:none; transform:translateX(3%); }
+}
+
+
+/* Streamlined locomotive, lit carriage windows, cab and wheel bogies. */
+.express-track { height:200px; }
+.express-track::before { bottom:35px; height:4px; background:repeating-linear-gradient(90deg,#686665 0 8px,#242931 8px 25px); box-shadow:0 -5px #ffe500,0 5px #787b81,0 9px #17191f; }
+.express-train {
+  top:43px; height:116px; width:96%; gap:10px;
+  padding:39px 19% 23px 22px;
+  border-radius:8px 65% 15px 8px;
+  clip-path:polygon(0 5%,75% 5%,82% 12%,91% 36%,100% 74%,99% 87%,89% 91%,89% 100%,76% 100%,76% 91%,24% 91%,24% 100%,9% 100%,9% 91%,0 91%);
+  background:linear-gradient(180deg,#737e8c 0 8%,#ffe500 8% 13%,#303c4a 13% 43%,#c8ced2 43% 46%,#ffe500 46% 74%,#c1a600 74% 80%,#303945 80% 91%,#080b11 91%);
+  filter:drop-shadow(-12px 0 8px #ffe50066);
+}
+.express-title { position:relative; z-index:2; color:#080c12; font-size:clamp(12px,2.8vw,26px); letter-spacing:.4px; text-shadow:1px 1px #fff37c; line-height:1.1; }
+.express-number { position:relative; z-index:2; color:#111b26; border-color:#111b26; font-size:14px; }
+.train-windows { position:absolute; top:19%; left:5%; right:25%; height:23%; display:flex; gap:7px; }
+.train-windows i { flex:1; background:linear-gradient(125deg,#a3f9ff,#244b66 45%,#071725 48%,#163a51); border:2px solid #141d2a; border-radius:4px; box-shadow:inset 0 2px #ffe674; }
+.train-door { position:absolute; top:16%; bottom:13%; left:2%; width:2%; border-left:1px solid #aeb8c2; border-right:1px solid #111820; }
+.train-cab { position:absolute; right:3%; top:15%; width:20%; height:43%; background:linear-gradient(145deg,#c2fbff,#256882 40%,#071521 44%,#132b40); clip-path:polygon(0 0,29% 3%,100% 100%,5% 100%); border-left:4px solid #131b28; }
+.train-headlight { position:absolute; right:2%; bottom:25%; width:7%; height:7%; background:#fffde2; border-radius:50%; box-shadow:0 0 12px 4px #fff49c; }
+.train-wheels { position:absolute; bottom:0; left:9%; width:80%; height:15%; background:radial-gradient(circle at 5% 50%,#8b97a3 0 3px,#080b10 4px 8px,transparent 9px),radial-gradient(circle at 16% 50%,#8b97a3 0 3px,#080b10 4px 8px,transparent 9px),radial-gradient(circle at 87% 50%,#8b97a3 0 3px,#080b10 4px 8px,transparent 9px),radial-gradient(circle at 97% 50%,#8b97a3 0 3px,#080b10 4px 8px,transparent 9px); }
+@media(max-width:480px) { .express-train { padding-left:12px; gap:5px; } .express-number { font-size:10px; padding-right:4px; } .train-windows { gap:4px; } }
+
+.who-wordart .who-link { color:inherit; text-decoration:none; }
+.who-link:hover { text-decoration:underline; }
+.who-link:focus-visible { outline:3px solid #00ffff; outline-offset:8px; }
+</style>
+</head>
+<body>
+<main class="website" id="portal">
+<div class="status"><span>PUBLIC ACCESS SYSTEM v1.985</span><span>ONLINE ■</span></div>
+<h1>AI was just trying to <span>.help</span></h1>
+<p class="subtitle">THE FUTURE IS NOW.</p>
+<div class="tiles">
+<a class="tile" href="panopticon.html">
+<h2>Panopticon Optimism</h2>
+<svg viewBox="0 0 240 220" shape-rendering="crispEdges" role="img" aria-label="Pixel art surveillance tower labelled ChatGPT">
+<rect width="240" height="220" fill="#03030d"/>
+<g fill="#9b9bbc"><rect x="18" y="15" width="2" height="2"/><rect x="213" y="30" width="3" height="3"/><rect x="184" y="10" width="2" height="2"/><rect x="42" y="43" width="2" height="2"/></g>
+<circle cx="120" cy="78" r="56" fill="#242044"/>
+<path d="M68 58H172M64 70H176M64 82H176M68 94H172M76 106H164" stroke="#414064" stroke-width="2"/>
+<path d="M5 158L120 107L235 158V192L120 217L5 192Z" fill="#28283d" stroke="#82829d" stroke-width="2"/>
+<path d="M5 158L120 185L235 158M120 185V217" fill="none" stroke="#82829d" stroke-width="2"/>
+<g fill="#080817" stroke="#6d6d8a"><rect x="12" y="165" width="18" height="23"/><rect x="35" y="171" width="18" height="23"/><rect x="58" y="177" width="18" height="23"/><rect x="81" y="182" width="18" height="23"/><rect x="141" y="182" width="18" height="23"/><rect x="164" y="177" width="18" height="23"/><rect x="187" y="171" width="18" height="23"/><rect x="210" y="165" width="18" height="23"/></g>
+<path d="M18 166V188M24 166V188M41 172V194M47 172V194M64 178V200M70 178V200M87 183V205M93 183V205M147 183V205M153 183V205M170 178V200M176 178V200M193 172V194M199 172V194M216 166V188M222 166V188" stroke="#73738e"/>
+<path d="M93 160L103 60H137L147 160Z" fill="#65657d" stroke="#bcbcd0" stroke-width="2"/>
+<path d="M120 60H137L147 160H120Z" fill="#35354c"/>
+<path d="M70 42L120 16L170 42V77H70Z" fill="#9494aa" stroke="#c6c6db" stroke-width="2"/>
+<rect x="75" y="45" width="90" height="27" fill="#090919"/>
+<g fill="#00e5a0"><rect x="80" y="49" width="14" height="19"/><rect x="100" y="49" width="14" height="19"/><rect x="120" y="49" width="14" height="19"/><rect x="140" y="49" width="19" height="19"/></g>
+<path d="M87 49V68M107 49V68M127 49V68M149 49V68" stroke="#002f25" stroke-width="2"/>
+<path d="M76 77L25 151L103 130ZM164 77L215 151L137 130Z" fill="#00ff99" opacity=".12"/>
+<rect x="80" y="87" width="80" height="24" fill="#000" stroke="#00ffff" stroke-width="2"/>
+<text x="120" y="103" fill="#00ffff" text-anchor="middle" font-size="14" font-family="monospace" font-weight="bold">ChatGPT</text>
+<path d="M120 16V4" stroke="#a0a0ba" stroke-width="3"/><rect x="117" y="2" width="6" height="5" fill="#ff0044"/>
+<rect x="105" y="128" width="30" height="26" fill="#17172a" stroke="#aaaabc"/><path d="M110 132H130M110 138H130M110 144H130" stroke="#00c68d"/>
+</svg>
+<div class="click">[ ENTER THE TOWER ]</div>
+</a>
+<a class="tile" href="surfing.html">
+<h2>Schizoaffective Surfing</h2>
+<svg viewBox="0 0 240 220" shape-rendering="crispEdges" role="img" aria-label="Retro neon wave and colourful surfboard">
+<rect width="240" height="220" fill="#08001c"/>
+<circle cx="172" cy="61" r="47" fill="#ff008e"/>
+<path d="M127 51H217M125 63H219M128 75H216M134 87H210M145 99H199" stroke="#08001c" stroke-width="5"/>
+<path d="M0 160H12V140H24V110H36V75H48V48H64V29H90V20H118V30H139V45H153V65H163V87H148V99H130V84H140V69H126V54H105V61H90V83H82V112H94V140H119V154H150V163H240V220H0Z" fill="#0033b9"/>
+<path d="M0 160H12V140H24V110H36V75H48V48H64V29H90V20H118V30H139V45H153V65H163V87H148V99H130" fill="none" stroke="#00ffff" stroke-width="8"/>
+<path d="M6 154L24 114L42 72L58 45L88 30L117 32L140 50" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M0 180H36V170H70V181H110V190H160V180H200V171H240" fill="none" stroke="#00d8ff" stroke-width="7"/>
+<path d="M0 205H30V194H70V207H110V200H155V210H190V197H240" fill="none" stroke="#6c62ff" stroke-width="5"/>
+<g transform="translate(155 142) rotate(40)"><path d="M0 -58L10 -40L14 18L8 49L0 58L-8 49L-14 18L-10 -40Z" fill="#ffff00" stroke="#fff" stroke-width="2"/><path d="M0 -53V53" stroke="#ff0088" stroke-width="7"/><path d="M-11 -22L11 -9L-13 4L13 17L-10 31" fill="none" stroke="#2200bb" stroke-width="5"/></g>
+<g fill="#fff"><rect x="29" y="44" width="5" height="5"/><rect x="55" y="15" width="4" height="4"/><rect x="155" y="32" width="5" height="5"/><rect x="171" y="90" width="5" height="5"/><rect x="111" y="111" width="4" height="4"/><rect x="202" y="139" width="6" height="4"/></g>
+</svg>
+<div class="click">*** CLICK HERE ***</div>
+</a>
+<a class="tile friend" href="friend.html">
+<h2>Think you're different and need a friend?</h2>
+<svg viewBox="0 0 300 155" shape-rendering="crispEdges" role="img" aria-label="Pixelated rainbow Pride flag against a starry sky">
+<g stroke="#fff" stroke-width="2"><path d="M21 25H29M25 21V29M61 100H69M65 96V104M246 22H254M250 18V26M266 95H274M270 91V99M31 125H39M35 121V129M216 120H224M220 116V124M51 12H59M55 8V16"/></g>
+<rect x="82" y="15" width="6" height="130" fill="#aaa"/><rect x="82" y="15" width="2" height="130" fill="#fff"/><rect x="79" y="9" width="12" height="8" fill="#ddd"/>
+<defs><path id="stripe" d="M88 20H128V15H170V20H210V28H232V41H210V33H170V28H128V33H88Z"/></defs>
+<use href="#stripe" fill="#e40303"/><use href="#stripe" transform="translate(0 13)" fill="#ff8c00"/><use href="#stripe" transform="translate(0 26)" fill="#ffed00"/><use href="#stripe" transform="translate(0 39)" fill="#008026"/><use href="#stripe" transform="translate(0 52)" fill="#004dff"/><use href="#stripe" transform="translate(0 65)" fill="#750787"/>
+<rect x="65" y="143" width="40" height="5" fill="#77778b"/>
+</svg>
+<div class="corrected">FIND YOUR <span class="crossed">PEOPLE</span><br>ARTIFICIAL INTELLIGENCE</div>
+<div class="click">*** CLICK HERE ***</div>
+</a>
+<a class="tile violence" href="violence.html">
+<h2>Acceptable Violence™</h2>
+<svg viewBox="0 0 728 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Satirical military display: individual violence prohibited, military application authorized, subject to institutional approval">
+<defs><pattern id="milgrid" width="45.5" height="45.5" patternUnits="userSpaceOnUse"><path d="M45.5 0H0V45.5" fill="none" stroke="#244438" stroke-width="1.4"/></pattern></defs>
+<rect width="728" height="432" fill="#0b1115"/><rect width="728" height="432" fill="url(#milgrid)"/>
+<rect x="27" y="27" width="239" height="41" fill="#14291b" stroke="#62ff83" stroke-width="2"/>
+<text x="40" y="55" fill="#62ff83" font-family="monospace" font-size="22">SYSTEM AUTHORIZED</text>
+<g fill="#9ca7a2" stroke="#d4ded7" stroke-width="3" stroke-linejoin="miter"><path d="M346 101H382L398 161L614 206V232L394 201L386 235H342L334 201L114 232V206L330 161Z"/><path d="M342 235H386L441 268V280L364 261L287 280V268Z"/></g>
+<rect x="27" y="302" width="674" height="100" fill="#000" stroke="#969696" stroke-width="2"/>
+<g font-family="monospace" font-size="23"><text x="49" y="340" fill="#ff7575">INDIVIDUAL VIOLENCE: PROHIBITED</text><text x="49" y="377" fill="#62ff83">MILITARY APPLICATION: AUTHORIZED*</text></g>
+</svg>
+<div class="click">[ REVIEW ETHICAL EXCEPTIONS ]</div><small>*Subject to institutional approval.</small>
+</a>
+</div>
+<h3 class="project-link">
+<a class="express-track" href="why.html" aria-label="Why am I doing this project?">
+<span class="express-label" aria-hidden="true">PROJECT ORIGIN <span>BOARD →</span></span>
+<span class="express-train"><span class="train-windows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="train-door" aria-hidden="true"></span><span class="express-number" aria-hidden="true">09</span><span class="express-title">Why am I doing this project?</span><span class="train-cab" aria-hidden="true"></span><span class="train-headlight" aria-hidden="true"></span><span class="train-wheels" aria-hidden="true"></span></span>
+<span class="express-platform" aria-hidden="true">DIRECT SERVICE // ENTER TO READ</span>
+</a>
+</h3>
+<h3 class="who-wordart"><a class="who-link" href="who.html">Who am I?</a></h3>
+<blockquote>“I am an artist more than a scientist and a philosopher more than a physiologist, but I am still unsure if those identities are detached from one another at all.” — KC</blockquote>
+<p>I spent the last five years learning about how the human body functions in the Department of Kinesiology, and now I am investigating artificial intelligence and its impacts on our human condition(s).</p>
+<p>I am less fascinated by what artificial intelligence is becoming than by what we are becoming in its presence. As we increasingly turn to machines to make sense of ourselves and the world around us, I wonder what becomes of the very things that make us human. This project is an exploration of those uncertainties and contradictions, somewhere at the intersection of art, science and philosophy.</p>
+<p>I am neither an expert nor a student. I am neither anti-AI nor a Silicon Valley employee.</p>
+<p>I am just a witness to what is unravelling.</p>
+<section class="content" id="panopticon"><h2>Panopticon Optimism</h2><p>Surveillance, privacy, algorithmic authority and the promise of a helpful machine.</p><p>Research and resources coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<section class="content" id="surfing"><h2>Schizoaffective Surfing</h2><p>AI sycophancy, delusion reinforcement, mental health and digital wellbeing.</p><p>Research and resources coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<section class="content" id="friend"><h2>Think you're different and need a friend?</h2><p>Exploring AI companionship, loneliness, LGBTQ+ belonging and human connection.</p><p>Community resources and research coming soon.</p><a href="#portal">[ RETURN TO MAIN MENU ]</a></section>
+<div class="visitor-counter">
+<p>YOU ARE VISITOR NUMBER</p>
+<div id="counter-digits" aria-live="polite">000001</div>
+<p class="counter-message">THANK YOU FOR SURFING THE WEB!</p>
+</div>
+<script>
+let visits = 1;
+try {
+    visits = Number(localStorage.getItem("retroVisits") || 0) + 1;
+    localStorage.setItem("retroVisits", String(visits));
+} catch (error) { /* Storage may be unavailable. */ }
+document.getElementById("counter-digits").replaceChildren(...String(visits).padStart(6,"0").split("").map(digit => {
+    const span = document.createElement("span");
+    span.className = "counter-digit";
+    span.textContent = digit;
+    return span;
+}));
+</script>
+<footer>FREE ACCESS // NO SUBSCRIPTION // NO LOGIN<br><br>BEST VIEWED WITH CRITICAL THINKING<br><br>AN INDEPENDENT PROJECT.<br><br><a href="index.html">[ DISCONNECT ]</a><br><br><span style="color:#00ffff">READY. █</span></footer>
+</main>
+</body>
+</html>
