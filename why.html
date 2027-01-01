@@ -1,1 +1,289 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="From Soft Tissue to Software — an independent essay on physiology, kinesiology, coding, artificial intelligence and anatomical variation.">
+  <meta name="theme-color" content="#17313e">
+  <title>From Soft Tissue to Software</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20292d;
+      --navy: #17313e;
+      --accent: #8b343a;
+      --muted: #56616a;
+      --rule: #cbd0d2;
+      --paper: #fff;
+      --sans: Arial, Helvetica, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #edf0ef;
+      color: var(--ink);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #e7d5d6; color: #152b35; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+    .skip-link {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      z-index: 10;
+      padding: 12px 18px;
+      transform: translateY(-160%);
+      background: var(--paper);
+      color: var(--navy);
+      font-family: var(--sans);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .sheet {
+      max-width: 1120px;
+      margin: 32px auto 56px;
+      padding: 44px 72px 30px;
+      border-top: 6px solid var(--navy);
+      background: var(--paper);
+      box-shadow: 0 6px 30px rgb(22 40 47 / 7%);
+    }
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 23px;
+      border-bottom: 3px double var(--navy);
+      color: var(--navy);
+    }
+    .masthead-eyebrow {
+      display: block;
+      margin-bottom: 7px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .masthead-name {
+      margin: 0;
+      font-size: clamp(25px, 3.1vw, 35px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    .masthead-note {
+      max-width: 170px;
+      margin: 0 0 2px;
+      text-align: right;
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .article-header { padding: 34px 0 0; }
+    .article-type {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 19px;
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .article-type::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+      flex: 0 0 auto;
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(40px, 5.5vw, 66px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+    .subtitle {
+      max-width: 640px;
+      margin: 19px 0 25px;
+      color: var(--muted);
+      font-size: 23px;
+      font-style: italic;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    .keywords {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin: 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .keywords dt {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .keywords dd { margin: 0; color: var(--muted); }
+    .article-body {
+      margin: 31px 0 0;
+      columns: 2;
+      column-gap: 44px;
+      column-rule: 1px solid #e3e6e7;
+      font-size: 18px;
+      line-height: 1.77;
+      text-align: justify;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      orphans: 3;
+      widows: 3;
+    }
+    .article-body p { margin: 0 0 1em; }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-body p:first-child::first-letter {
+      float: left;
+      margin: 0.065em 0.09em 0 0;
+      color: var(--navy);
+      font-size: 3.6em;
+      line-height: 0.83;
+    }
+    .article-body strong { color: var(--accent); font-weight: 700; }
+    .pullquote {
+      margin: 32px 0 27px;
+      padding: 21px 0 22px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      text-align: center;
+    }
+    .pullquote p {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(27px, 3.2vw, 34px);
+      font-style: italic;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+    .article-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .article-footer p { margin: 0; }
+    .footer-monogram {
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+    }
+
+    @media (max-width: 1170px) {
+      .sheet { margin-right: 24px; margin-left: 24px; padding: 36px 48px 28px; }
+    }
+    @media (max-width: 740px) {
+      .sheet { margin: 12px 12px 24px; padding: 28px 24px 24px; border-top-width: 5px; }
+      .masthead { align-items: flex-start; gap: 16px; padding-bottom: 20px; }
+      .masthead-eyebrow { font-size: 11px; letter-spacing: 0.11em; }
+      .masthead-name { font-size: 27px; }
+      .masthead-note { display: none; }
+      .article-header { padding-top: 27px; }
+      .article-type { margin-bottom: 16px; font-size: 12px; }
+      h1 { font-size: clamp(39px, 8.5vw, 58px); line-height: 1.08; }
+      .subtitle { font-size: 21px; margin-top: 17px; }
+      .keywords { display: block; }
+      .keywords dt { margin-bottom: 3px; }
+      .article-body {
+        columns: 1;
+        margin-top: 25px;
+        font-size: 18px;
+        line-height: 1.75;
+        text-align: left;
+        hyphens: none;
+      }
+      .pullquote { margin-top: 28px; }
+      .article-footer { gap: 12px; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @page { size: A4; margin: 15mm 17mm; }
+    @media print {
+      body { background: #fff; color: #111; }
+      .skip-link { display: none; }
+      .sheet { max-width: none; margin: 0; padding: 6mm 0 0; border-top-width: 3px; box-shadow: none; }
+      .masthead { padding-bottom: 5mm; }
+      .masthead-name { font-size: 24pt; }
+      .masthead-note { display: block; font-size: 8pt; }
+      .masthead-eyebrow { font-size: 8pt; }
+      .article-header { padding-top: 7mm; break-inside: avoid; }
+      .article-type { margin-bottom: 4mm; font-size: 9pt; }
+      h1 { max-width: 155mm; font-size: 35pt; }
+      .subtitle { margin: 4mm 0 5mm; font-size: 14pt; }
+    </style>
+</head>
+<body>
+  <a class="skip-link" href="#article-text">Skip to article</a>
+
+  <main class="sheet">
+    <header class="masthead" aria-label="Publication-style masthead">
+      <div>
+        <span class="masthead-eyebrow">Independent perspectives</span>
+        <p class="masthead-name">Anatomy <span aria-label="and">&amp;</span> Physiology</p>
+      </div>
+      <p class="masthead-note">Structure. Function. Inquiry.<br>Across disciplinary boundaries.</p>
+    </header>
+
+    <article aria-labelledby="article-title">
+      <header class="article-header">
+        <p class="article-type">Perspective</p>
+        <h1 id="article-title">From Soft Tissue<br>to Software</h1>
+        <p class="subtitle">Anatomy, artificial intelligence and the humanity between them.</p>
+        <dl class="keywords">
+          <dt>Keywords</dt>
+          <dd>Physiology · Kinesiology · Anatomical variation · Coding · Artificial intelligence</dd>
+        </dl>
+      </header>
+
+      <div class="article-body" id="article-text" tabindex="-1">
+        <p>Amid the hype surrounding transdisciplinary research, I am interested in what it actually takes to think across disciplines. My training in physiology and kinesiology shapes how I approach coding and artificial intelligence: I want to understand how something is organised, how its parts interact, and what happens when those relationships change. Moving from soft tissue to software means learning a new vocabulary while encountering familiar questions about structure, function and variation. Comparing these disciplines allows me to explore which habits of inquiry carry across fields, where the parallels reach their limits, and how studying both biological and artificial systems can deepen our understanding of the humanity involved in creating, interpreting and caring for them.</p>
+
+        <p>During dissection, tracing a peripheral nerve through fascial planes resembles following the data flow of an unfamiliar program: understanding function requires examining the relationships beneath the surface. Physiology and kinesiology explore these relationships through neuromuscular recruitment, proprioceptive feedback and homeostatic regulation; learning to code and understand artificial intelligence involves a comparable attention to inputs, feedback loops and system behaviour. Anatomy teaches us that <strong>variation is the norm</strong>: anatomical variation means that an atlas describes recurring patterns within bodies that remain individually distinct. This offers a useful lesson for coding and AI, where assumptions about a “standard” user or representative dataset can obscure the diversity of human experience. Both disciplines require us to revise our models when what we encounter exceeds what we expected. The humanity connecting these encounters lies in recognising the lives behind the structures: the donor whose nonliving tissue continues to teach us, and the people whose knowledge, decisions and experiences shape artificial systems. Looking deeper into anatomy or code becomes an exercise in understanding how parts relate, while remaining attentive to the person those parts alone cannot fully explain.</p>
+      </div>
+
+      <aside class="pullquote" aria-label="Highlighted passage">
+        <p>“Variation is the norm.”</p>
+      </aside>
+
+      <footer class="article-footer">
+        <p>Independent essay · Journal-inspired presentation</p>
+        <span class="footer-monogram" aria-hidden="true">A&amp;P</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
