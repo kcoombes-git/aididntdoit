@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexopia, online identity, artificial intelligence and recognition of creative labour. Includes APA references.">
+  <meta name="theme-color" content="#1c1922">
+  <title>The internet I grew up in.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --night: #1c1922;
+      --paper: #faf7ef;
+      --ink: #29232c;
+      --muted: #655b67;
+      --pink: #ff68ae;
+      --pink-ink: #a01359;
+      --lavender: #cbb9ec;
+      --line: #c9bccb;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --mono: "Courier New", Courier, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 26px; }
+    body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .17; background-image: radial-gradient(#a38aad 0.55px, transparent .55px); background-size: 7px 7px; }
+    ::selection { color: #22151d; background: #ffc3df; }
+    a { text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #bd42a1; outline-offset: 5px; }
+    .skip { position: absolute; top: 12px; left: 16px; z-index: 20; padding: 12px 18px; transform: translateY(-170%); background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .skip:focus { transform: translateY(0); }
+    .page { width: min(1160px, calc(100% - 96px)); margin: 0 auto; }
+    .hero { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: 48px 0 42px; }
+    .retro-icons { display: flex; flex: 0 0 auto; align-items: center; gap: 25px; padding: 6px 9px 0 0; }
+    .retro-icon { display: block; width: 80px; height: 80px; overflow: visible; shape-rendering: geometricPrecision; filter: drop-shadow(1px 3px 2px #0e0b1380); }
+    .pixel { shape-rendering: crispEdges; }
+    h1 { margin: 0; color: var(--paper); font-weight: 400; font-size: clamp(54px, 6.8vw, 88px); line-height: .99; letter-spacing: -.055em; }
+    h1 em { display: block; margin-top: 7px; color: var(--pink); font-weight: 400; }
+    .content-layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 29px; align-items: start; }
+    .sidebar { position: sticky; top: 25px; }
+    .profile { padding: 21px; color: var(--ink); background: var(--lavender); border: 1px solid #09080b; box-shadow: 5px 5px 0 #0e0b13; }
+    .profile-tag { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px dashed #65506b; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+    .profile-art { display: grid; place-items: center; width: 100%; height: 133px; margin-bottom: 18px; border: 1px solid #342638; background-color: #2b2234; background-image: linear-gradient(90deg, #67507129 1px, transparent 1px), linear-gradient(#67507129 1px, transparent 1px); background-size: 13px 13px; }
+    .profile-art svg { width: 77px; height: 77px; color: #ff8cc1; filter: drop-shadow(7px 7px 0 #100b16); }
+    .profile h2 { margin: 0 0 9px; color: #241a2b; font-family: var(--serif); font-size: 27px; font-weight: 400; line-height: 1.04; letter-spacing: -.04em; }
+    .influences { margin: 20px 0 0; padding-top: 16px; border-top: 1px dashed #79637f; }
+    .influences dt { margin-bottom: 9px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .influences dd { margin: 0; font-family: var(--sans); font-size: 14px; line-height: 1.8; }
+    .page-links { margin-top: 23px; padding: 18px 17px; border: 1px dotted #b69ac4; }
+    .page-links h2 { margin: 0 0 11px; color: var(--lavender); font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+    .page-links a { display: block; padding: 8px 0; color: #f4d3e7; font-family: var(--sans); font-size: 14px; line-height: 1.4; text-decoration-style: dotted; }
+    .paper { position: relative; min-width: 0; padding: 35px 43px 32px; border: 1px solid #100d13; background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 #100c16; }
+    .paper::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 7px; background: repeating-linear-gradient(90deg, #e496bd 0, #e496bd 17px, #cbb9ec 17px, #cbb9ec 34px, #29212f 34px, #29212f 51px); }
+    .reading-section { scroll-margin-top: 25px; }
+    .reading-section + .reading-section { margin-top: 34px; padding-top: 29px; border-top: 1px dashed #bcaebf; }
+    .section-label { margin: 0 0 12px; color: var(--pink-ink); font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; letter-spacing: .055em; }
+    .section-heading { margin: 0 0 21px; color: #332735; font-weight: 400; font-size: clamp(32px, 3.3vw, 42px); line-height: 1.07; letter-spacing: -.048em; }
+    .reading-section p:not(.section-label) { margin: 0 0 20px; font-size: 18px; line-height: 1.8; overflow-wrap: break-word; }
+    .reading-section p:last-child { margin-bottom: 0; }
+    .cite { color: var(--pink-ink); font-size: .9em; text-decoration-thickness: 1px; text-decoration-style: dotted; }
+    .reading-section strong { font-weight: 700; }
+    .reading-section em { font-style: italic; }
+    .references { margin-top: 34px; padding-top: 23px; border-top: 1px dashed #bcaebf; scroll-margin-top: 25px; }
+    .references summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; color: #3c2b40; cursor: pointer; font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+    .references summary::-webkit-details-marker { display: none; }
+    .references summary::after { content: "+"; color: var(--pink-ink); font-size: 24px; font-weight: 400; }
+    .references[open] summary::after { content: "−"; }
+    .references-inner { padding-top: 23px; }
+    .reference { margin: 0 0 17px; padding: 5px 0 5px 22px; text-indent: -22px; color: #554a59; font-family: var(--sans); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; scroll-margin-top: 26px; }
+    .reference:target { background: #ffe2f0; box-shadow: 0 0 0 7px #ffe2f0; }
+    .reference:last-child { margin-bottom: 0; }
+    .reference a { color: var(--pink-ink); }
+    footer { display: flex; justify-content: flex-end; align-items: center; gap: 24px; padding: 31px 0 35px; color: #c9b7d1; font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+    footer p { margin: 0; }
+    footer a { color: #f3bbd9; }
+    @media (max-width: 1050px) {
+      .page { width: calc(100% - 64px); }
+      
+      .content-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 23px; }
+      .profile { padding: 18px; }
+      .paper { padding: 32px 30px 28px; }
+      h1 { font-size: 68px; }
+    }
+    @media (max-width: 830px) {
+      .page { width: calc(100% - 48px); }
+      .hero { padding: 42px 0; }
+      h1 { font-size: 61px; }
+      .content-layout { display: block; }
+      .sidebar { display: none; }
+      .paper { padding: 35px 37px 31px; }
+      .section-heading { font-size: 38px; }
+    }
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 28px); }
+      .hero { flex-direction: column; align-items: flex-start; gap: 22px; padding: 32px 3px 29px; }
+      .retro-icons { gap: 21px; padding: 0; }
+      .retro-icon { width: 56px; height: 56px; }
+      h1 { font-size: clamp(46px, 11.2vw, 61px); }
+      .paper { padding: 29px 21px 25px; box-shadow: 4px 4px 0 #0e0b13; }
+      .section-heading { margin-bottom: 18px; font-size: 34px; }
+      .section-label { font-size: 12px; letter-spacing: .02em; }
+      .reading-section p:not(.section-label) { font-size: 17px; line-height: 1.78; }
+      .reading-section + .reading-section { margin-top: 28px; padding-top: 25px; }
+      .references summary { font-size: 13px; }
+      .reference { font-size: 13px; line-height: 1.7; }
+      footer { display: block; padding: 25px 3px; }
+      footer a { display: inline-block; margin-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: #fff; color: #111; }
+      body::before, .sidebar, .skip, .retro-icons, footer { display: none; }
+      .page { width: auto; margin: 0; }
+      .hero { display: block; padding: 0 0 20px; }
+      h1, h1 em { color: #111; }
+      h1 { font-size: 34pt; }
+      h1 em { display: inline; }
+      .content-layout { display: block; }
+      .paper { border: none; padding: 0; box-shadow: none; }
+      .paper::before { display: none; }
+      .section-heading { font-size: 22pt; break-after: avoid; }
+      .reading-section p:not(.section-label) { font-size: 11pt; line-height: 1.6; }
+      .cite, .reference a { color: #111; }
+      .reference { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#inspiration">Skip to the essay</a>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <h1>The internet I <em>grew up in.</em></h1>
+      </div>
+      <div class="retro-icons" role="group" aria-label="Classic desktop icons">
+        <svg class="retro-icon" viewBox="0 0 64 64" role="img" aria-labelledby="explorer-icon-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="explorer-icon-title">Internet Explorer</title>
+          <defs>
+            <linearGradient id="explorer-blue" x1="18" y1="9" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7ae4ff"/>
+              <stop offset=".33" stop-color="#12aee9"/>
+              <stop offset=".7" stop-color="#0784d0"/>
+              <stop offset="1" stop-color="#0059a7"/>
+            </linearGradient>
+            <linearGradient id="explorer-gold" x1="10" y1="48" x2="55" y2="8" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e7a916"/>
+              <stop offset=".35" stop-color="#fff08a"/>
+              <stop offset=".65" stop-color="#ffd548"/>
+              <stop offset="1" stop-color="#f2b21c"/>
+            </linearGradient>
+          </defs>
+          <path d="M7.5 40.5C2.5 38.5 9.2 24.1 24.8 13.2C39.2 3.1 54.5.9 58 7.4C60.1 11.4 55.5 19.1 49.2 25.7" fill="none" stroke="#b87e10" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M7.5 39.6C3.2 36.7 10.1 23.7 25.3 13.1C40.1 2.7 54.6 1.3 57.5 7.5C59.1 11.1 55.4 17.9 49.2 24.7" fill="none" stroke="url(#explorer-gold)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M55.4 33.6H22.3C23 41.4 27.1 45.7 34.5 45.7C40 45.7 44.1 43.1 45.9 39.3H55.2C52 49 44.5 54.5 33.7 54.5C19.1 54.5 10.1 45.3 10.1 31.6C10.1 17.6 19.7 8.1 33.6 8.1C47.1 8.1 55.6 16.6 55.6 29.7C55.6 31 55.5 32.3 55.4 33.6ZM22.7 25.7H44.2C43.4 19.9 40.1 16.7 33.7 16.7C27.8 16.7 23.9 20 22.7 25.7Z" fill="url(#explorer-blue)" fill-rule="evenodd" stroke="#056eaa" stroke-width=".65" stroke-linejoin="round"/>
+          <path d="M14.6 27C16 17.8 23 11.1 32.8 10.6" fill="none" stroke="#c3f3ff" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>
+          <path d="M57.4 9.2C58.2 16.7 45 31.3 28.8 41.6C15.3 50.1 5.5 50.9 4.8 45.2C4.5 42.6 6.6 38.6 9.4 34.8" fill="none" stroke="#b87e10" stroke-width="4.1" stroke-linecap="round"/>
+          <path d="M57.4 8.9C57.7 16.2 44.7 30.6 28.5 40.9C15.5 49.2 5.4 50.1 5 44.6C4.8 42.3 6.8 38.4 9.4 34.8" fill="none" stroke="url(#explorer-gold)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8.2 47C13.2 48 20.9 44.9 28.4 40.2" fill="none" stroke="#fff6be" stroke-width=".85" stroke-linecap="round"/>
+        </svg>
+        <svg class="retro-icon" viewBox="0 0 64 64" role="img" aria-labelledby="paint-icon-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="paint-icon-title">MS Paint</title>
+          <defs>
+            <linearGradient id="paint-palette" x1="13" y1="13" x2="45" y2="53" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff0cf"/>
+              <stop offset=".55" stop-color="#e9c995"/>
+              <stop offset="1" stop-color="#bc8d58"/>
+            </linearGradient>
+            <linearGradient id="paint-handle" x1="33" x2="39" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5a2d18"/>
+              <stop offset=".4" stop-color="#d2995e"/>
+              <stop offset=".7" stop-color="#a16837"/>
+              <stop offset="1" stop-color="#55301b"/>
+            </linearGradient>
+            <linearGradient id="paint-metal" x1="31" x2="41" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#727f92"/>
+              <stop offset=".25" stop-color="#e9f5fc"/>
+              <stop offset=".5" stop-color="#fff"/>
+              <stop offset=".75" stop-color="#b9c5d2"/>
+              <stop offset="1" stop-color="#69798b"/>
+            </linearGradient>
+            <linearGradient id="paint-bristles" x1="32" x2="40" y1="38" y2="49" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e4bd76"/>
+              <stop offset=".55" stop-color="#a66c35"/>
+              <stop offset="1" stop-color="#573b28"/>
+            </linearGradient>
+          </defs>
+          <path d="M31 11C16.8 11 5.7 20.3 5.7 33.1C5.7 44.8 15.6 53.4 27.3 53.4C32 53.4 35.3 50.8 34.1 46.9C33 43.5 34.5 40.9 37.1 40.9C40.4 40.9 41.4 44.6 45.1 43.4C52.3 41.1 55.7 34.3 53.6 26.2C51.1 16.8 42.3 11 31 11Z" fill="url(#paint-palette)" stroke="#8a633c" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M8.6 31.3C9.4 21.2 18.8 13.7 30.7 13.4C40.3 13.1 48.6 18.3 50.9 25.1" fill="none" stroke="#fff7e6" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+          <ellipse cx="23.5" cy="42" rx="4.6" ry="4.1" transform="rotate(-25 23.5 42)" fill="#1c1922" stroke="#a37a4d" stroke-width="1.2"/>
+          <ellipse cx="14.9" cy="30.4" rx="4.6" ry="4.1" transform="rotate(-25 14.9 30.4)" fill="#f5c923" stroke="#c38c11" stroke-width=".7"/>
+          <ellipse cx="20.5" cy="20.9" rx="4.4" ry="3.9" transform="rotate(-22 20.5 20.9)" fill="#e84b4e" stroke="#b42a39" stroke-width=".7"/>
+          <ellipse cx="33.6" cy="19.1" rx="4.5" ry="3.7" transform="rotate(10 33.6 19.1)" fill="#3ebc71" stroke="#238949" stroke-width=".7"/>
+          <ellipse cx="44.6" cy="25.9" rx="4.4" ry="3.8" transform="rotate(28 44.6 25.9)" fill="#3d8ce7" stroke="#205ba5" stroke-width=".7"/>
+          <ellipse cx="44.5" cy="36.5" rx="4" ry="3.5" transform="rotate(-20 44.5 36.5)" fill="#a561b5" stroke="#713e88" stroke-width=".7"/>
+          <g fill="#fff" opacity=".55">
+            <ellipse cx="13.8" cy="29.1" rx="1.6" ry=".8" transform="rotate(-25 13.8 29.1)"/>
+            <ellipse cx="19.3" cy="19.6" rx="1.6" ry=".8" transform="rotate(-22 19.3 19.6)"/>
+            <ellipse cx="32.5" cy="17.9" rx="1.6" ry=".8"/>
+            <ellipse cx="43.7" cy="24.5" rx="1.5" ry=".8" transform="rotate(28 43.7 24.5)"/>
+          </g>
+          <g transform="rotate(37 36 29)">
+            <path d="M34.5 5.7C34.8 3.4 37.3 3.4 37.6 5.7L39 29.9H33.1Z" fill="url(#paint-handle)" stroke="#523421" stroke-width=".8"/>
+            <path d="M35.7 7.4L35 27.2" fill="none" stroke="#f2c88d" stroke-width=".7" stroke-linecap="round" opacity=".75"/>
+            <rect x="32.6" y="28.5" width="7" height="10.4" rx="1.1" fill="url(#paint-metal)" stroke="#677486" stroke-width=".7"/>
+            <path d="M33 31.1H39.2M33 36.6H39.2" fill="none" stroke="#7e8a99" stroke-width=".65"/>
+            <path d="M33.1 38.7H39.1C40.5 43.1 38.5 48.3 32.1 51.2C33.7 48.3 31.3 43 33.1 38.7Z" fill="url(#paint-bristles)" stroke="#64472d" stroke-width=".75" stroke-linejoin="round"/>
+            <path d="M34.6 39.5C34 42.7 35.7 45.6 33.5 49.4M37.1 39.5C37.5 43.5 35.8 47 34.1 48.8" fill="none" stroke="#f5cf90" stroke-width=".6" stroke-linecap="round" opacity=".65"/>
+          </g>
+        </svg>
+        <svg class="retro-icon" viewBox="0 0 64 64" role="img" aria-labelledby="msn-icon-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="msn-icon-title">MSN Messenger</title>
+          <defs>
+            <radialGradient id="msn-blue-head" cx=".32" cy=".25" r=".8">
+              <stop stop-color="#d2f8ff"/>
+              <stop offset=".35" stop-color="#7ad5ff"/>
+              <stop offset=".72" stop-color="#328ed6"/>
+              <stop offset="1" stop-color="#205ba8"/>
+            </radialGradient>
+            <linearGradient id="msn-blue-body" x1="31" y1="27" x2="54" y2="49" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9cdeff"/>
+              <stop offset=".36" stop-color="#59b9f0"/>
+              <stop offset=".75" stop-color="#2c83cd"/>
+              <stop offset="1" stop-color="#205aa7"/>
+            </linearGradient>
+            <radialGradient id="msn-green-head" cx=".32" cy=".25" r=".8">
+              <stop stop-color="#f3ffd9"/>
+              <stop offset=".34" stop-color="#c5ed79"/>
+              <stop offset=".72" stop-color="#86bf3c"/>
+              <stop offset="1" stop-color="#4f8c24"/>
+            </radialGradient>
+            <linearGradient id="msn-green-body" x1="11" y1="39" x2="37" y2="59" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e5f9b5"/>
+              <stop offset=".32" stop-color="#b8df65"/>
+              <stop offset=".7" stop-color="#7eb838"/>
+              <stop offset="1" stop-color="#4e8c25"/>
+            </linearGradient>
+          </defs>
+          <path d="M42.5 25.7C33.2 25.7 27.5 33.8 27.5 44.5C27.5 47.6 34.1 50.1 42.5 50.1C50.8 50.1 57.5 47.6 57.5 44.5C57.5 33.8 51.7 25.7 42.5 25.7Z" fill="url(#msn-blue-body)" stroke="#245eaa" stroke-width=".8"/>
+          <path d="M30.7 39.6C32.1 32.3 36.2 28.3 42.1 28.2" fill="none" stroke="#d0f2ff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+          <circle cx="42.5" cy="15.7" r="8.7" fill="url(#msn-blue-head)" stroke="#2869ad" stroke-width=".75"/>
+          <path d="M36.9 13.3C37.9 10.4 40.2 9 43.3 9.6" fill="none" stroke="#effcff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+          <path d="M23.3 37.1C12.7 37.1 6.1 45.1 6.1 55.6C6.1 58.7 13.7 61 23.3 61C32.9 61 40.5 58.7 40.5 55.6C40.5 45.1 33.9 37.1 23.3 37.1Z" fill="url(#msn-green-body)" stroke="#568b2c" stroke-width=".85"/>
+          <path d="M9.8 51.1C11.2 43.7 16 39.7 22.3 39.6" fill="none" stroke="#f4ffda" stroke-width="1.35" stroke-linecap="round" opacity=".85"/>
+          <path d="M10.5 57C16.1 59 30.8 59.3 36.5 57" fill="none" stroke="#b5d975" stroke-width=".8" stroke-linecap="round" opacity=".55"/>
+          <circle cx="23.3" cy="24.7" r="10.7" fill="url(#msn-green-head)" stroke="#60902f" stroke-width=".8"/>
+          <path d="M16.3 21.5C17.7 17.8 20.7 16.1 24.3 16.8" fill="none" stroke="#f9ffe9" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="content-layout">
+      <aside class="sidebar" aria-label="About this page">
+        <div class="profile">
+          <p class="profile-tag">Project overview</p>
+          <div class="profile-art" aria-hidden="true"><svg class="pixel" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0h4v4h2v2h4v4h-4v2h-2v4H6v-4H4v-2H0V6h4V4h2z"/><path d="M7 6h2v4H7zM6 7h4v2H6z" fill="#2b2234"/></svg></div>
+          <h2>About this project</h2>
+          <dl class="influences"><dt>Influences</dt><dd>Nexopia<br>Early web design<br>Human creativity<br>Critical inquiry</dd></dl>
+        </div>
+        <nav class="page-links" aria-label="Essay sections">
+          <h2>Contents</h2>
+          <a href="#inspiration">Background and influences</a>
+          <a href="#credit">Who matters in AI?</a>
+          <a href="#references">References</a>
+        </nav>
+      </aside>
+
+      <main class="paper" aria-label="Page content">
+        <section class="reading-section" id="inspiration" aria-labelledby="inspiration-heading">
+          <p class="section-label">Influences / the early internet</p>
+          <h2 class="section-heading" id="inspiration-heading">Background and influences</h2>
+          <p>This site is inspired by the internet I grew up with: Nexopia, a Canadian social-networking site founded in Edmonton in 2003, where young people created personal profiles, shared photographs and connected through messages and forums (<a class="cite" href="#ref-ideon">Ideon Media, 2012</a>; <a class="cite" href="#ref-opc">Office of the Privacy Commissioner of Canada, 2012</a>). I am drawn to that era’s homemade aesthetic: customised pages, clashing colours, pixel graphics and the feeling that an online space could become an extension of yourself. My parents were hesitant about letting me join, and their fears felt less abstract after the 2006 murders in Medicine Hat, Alberta. Jeremy Steinke, who was 23 at the time, and his 12-year-old girlfriend were subsequently convicted of first-degree murder for killing her parents and eight-year-old brother (<a class="cite" href="#ref-sudbury">Sudbury.com Staff, 2008</a>; <a class="cite" href="#ref-zickefoose">Zickefoose, 2009</a>). Reporting on the case described their exchanges through Nexopia and MSN, including a Nexopia message discussing a plan to kill her parents (<a class="cite" href="#ref-zickefoose">Zickefoose, 2009</a>). That history sits alongside my nostalgia. This website draws on the creative freedom I remember while returning to questions that still shape my interest in technology: who we encounter, what we share, and how much of ourselves we place in systems we do not fully understand.</p>
+          <p>Nexopia’s founder, <strong>Timo Ewalds</strong>, creates an unexpected connection between the early internet that inspired this site and the artificial intelligence I am exploring today. Ewalds founded Nexopia in 2003 and later worked at Spotify, Google and DeepMind. His public GitHub biography lists London and identifies those companies as former employers (<a class="cite" href="#ref-ewalds-gist">Ewalds, n.d.-a</a>, <a class="cite" href="#ref-ewalds-wellfound">n.d.-b</a>). His documented AI work includes <strong>GenCast</strong>, a machine-learning system for weather forecasting, and <strong>PySC2</strong>, a toolkit that allows researchers to use <em>StarCraft II</em> to study reinforcement learning (<a class="cite" href="#ref-deepmind-gencast">Google DeepMind, 2023</a>; <a class="cite" href="#ref-vinyals">Vinyals et al., 2017</a>). These sources document his past contributions; they do not establish his current employer or specific ongoing projects. For me, that career path connects two periods of technological change: the personal profiles through which we explored our identities, and the AI systems through which we increasingly interpret the world.</p>
+        </section>
+
+        <section class="reading-section" id="credit" aria-labelledby="credit-heading">
+          <p class="section-label">Credit / consent / creative labour</p>
+          <h2 class="section-heading" id="credit-heading">Who matters in AI?</h2>
+          <p>When I ask who made this website, I cannot stop at myself and the chatbot. Generative AI draws on human-created material, and computer scientist Jaron <a class="cite" href="#ref-lanier">Lanier (2024)</a> argues that we should understand it as a form of collaboration between people whose contributions are connected through technology. Calling something “AI-generated” can obscure those contributions, making the machine appear independently creative while the people behind its training material disappear from view. This is where I think the “who” gets removed from the equation: someone’s work remains valuable, but their identity becomes expendable.</p>
+          <p>Artists have challenged this arrangement through major copyright lawsuits. In <a class="cite" href="#ref-andersen"><em>Andersen v. Stability AI Ltd.</em> (2024)</a>, artists including Sarah Andersen, Kelly McKernan and Karla Ortiz alleged that their artwork was used without permission to train image-generating systems. These are contested allegations, rather than established findings against every defendant. The financial stakes are substantial: in the separate authors’ case <a class="cite" href="#ref-bartz"><em>Bartz v. Anthropic PBC</em> (2026)</a>, a court approved a US$1.5 billion settlement concerning the acquisition and copying of pirated books. That settlement addressed specific conduct, rather than establishing that all AI training is unlawful.</p>
+          <p>Lanier’s work offers a way to put people back into this conversation. Through their proposal for <strong>data dignity</strong>, <a class="cite" href="#ref-lanier-weyl">Lanier and Weyl (2018)</a> advocate economic arrangements that recognise the people who supply valuable data, strengthen their bargaining power and return a share of the resulting value to them. Their proposal includes preserving connections between data and its creators, negotiating permitted uses and sharing financial benefits. Applied to AI, this challenges the idea that recognition should belong primarily to the company selling the system while contributors remain anonymous.</p>
+          <p>For me, putting the “who” back into AI means asking whose work was used, whether they agreed to that use, how they are acknowledged and who benefits financially. Attribution matters, but credit after the fact does not resolve a lack of consent. If human creativity contributes to a product’s value, the people responsible deserve meaningful influence over its use and a fair share of the returns. Their expertise should not become invisible at the exact moment someone else finds a way to profit from it.</p>
+        </section>
+
+
+        <details class="references" id="references" open>
+          <summary>References</summary>
+          <div class="references-inner">
+            <p class="reference" id="ref-andersen">Andersen v. Stability AI Ltd., 744 F. Supp. 3d 956 (N.D. Cal. 2024). <a href="https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_23-cv-00201/pdf/USCOURTS-cand-3_23-cv-00201-2.pdf" target="_blank" rel="noopener noreferrer">Court decision</a></p>
+            <p class="reference" id="ref-bartz">Bartz v. Anthropic PBC, No. 3:24-cv-05417-AMO (N.D. Cal. July 20, 2026). <a href="https://assets-us-01.kc-usercontent.com/1eeb16db-4934-006e-40a6-38fa91285ebb/36cce252-a32c-4cbb-a624-31dd8ac9574c/2026-07-20%20Order%20Granting%20Final%20_dckt%20680_0_.pdf" target="_blank" rel="noopener noreferrer">Order granting final approval of class action settlement</a></p>
+            <p class="reference" id="ref-ewalds-gist">Ewalds, T. (n.d.-a). <em>tewalds’s gists</em> [Profile]. GitHub Gist. Retrieved December 31, 2026, from <a href="https://gist.github.com/tewalds" target="_blank" rel="noopener noreferrer">https://gist.github.com/tewalds</a></p>
+            <p class="reference" id="ref-ewalds-wellfound">Ewalds, T. (n.d.-b). <em>Timo Ewalds</em> [Profile]. Wellfound. Retrieved December 31, 2026, from <a href="https://wellfound.com/p/timo-ewalds" target="_blank" rel="noopener noreferrer">https://wellfound.com/p/timo-ewalds</a></p>
+            <p class="reference" id="ref-deepmind-gencast">Google DeepMind. (2023, December 25). <em>GenCast: Learning skillful ensemble forecasting of medium-range weather</em> [Publication record]. <a href="https://deepmind.google/research/publications/68149/" target="_blank" rel="noopener noreferrer">https://deepmind.google/research/publications/68149/</a></p>
+            <p class="reference" id="ref-ideon">Ideon Media. (2012, November 2). <em>Ideon Media acquires Nexopia, leading social network for young adults in Canada</em> [Press release]. Cision. <a href="https://www.newswire.ca/news-releases/ideon-media-acquires-nexopia-leading-social-network-for-young-adults-in-canada-511096681.html" target="_blank" rel="noopener noreferrer">https://www.newswire.ca/news-releases/ideon-media-acquires-nexopia-leading-social-network-for-young-adults-in-canada-511096681.html</a></p>
+            <p class="reference" id="ref-lanier">Lanier, J. (2024, April 3). <em>Artificial intelligence gets better when you turn it upside down.</em> USC Annenberg School for Communication and Journalism. <a href="https://annenberg.usc.edu/research/center-public-relations/usc-annenberg-relevance-report/artificial-intelligence-gets-better" target="_blank" rel="noopener noreferrer">https://annenberg.usc.edu/research/center-public-relations/usc-annenberg-relevance-report/artificial-intelligence-gets-better</a></p>
+            <p class="reference" id="ref-lanier-weyl">Lanier, J., &amp; Weyl, E. G. (2018, September 26). A blueprint for a better digital society. <em>Harvard Business Review.</em> <a href="https://eliassi.org/lanier_and_weyl_hbr2018.pdf" target="_blank" rel="noopener noreferrer">https://eliassi.org/lanier_and_weyl_hbr2018.pdf</a></p>
+            <p class="reference" id="ref-opc">Office of the Privacy Commissioner of Canada. (2012). <em>Social networking site for youth, Nexopia, breached Canadian privacy law</em> (PIPEDA Report of Findings No. 2012-001). <a href="https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2012/pipeda-2012-001/" target="_blank" rel="noopener noreferrer">https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2012/pipeda-2012-001/</a></p>
+            <p class="reference" id="ref-sudbury">Sudbury.com Staff. (2008, December 9). <em>Man convicted of murdering former Sudbury family.</em> Sudbury.com. <a href="https://www.sudbury.com/police/man-convicted-of-murdering-former-sudbury-family-222543" target="_blank" rel="noopener noreferrer">https://www.sudbury.com/police/man-convicted-of-murdering-former-sudbury-family-222543</a></p>
+            <p class="reference" id="ref-vinyals">Vinyals, O., Gaffney, S., &amp; Ewalds, T. (2017, August 9). <em>DeepMind and Blizzard open StarCraft II as an AI research environment.</em> Google DeepMind. <a href="https://deepmind.google/blog/deepmind-and-blizzard-open-starcraft-ii-as-an-ai-research-environment/" target="_blank" rel="noopener noreferrer">https://deepmind.google/blog/deepmind-and-blizzard-open-starcraft-ii-as-an-ai-research-environment/</a></p>
+            <p class="reference" id="ref-zickefoose">Zickefoose, S. (2009, January 10). Minor’s journey on a murderous path. <em>Sherri Zickefoose: Journalist.</em> <a href="https://sherrizickefoose.wordpress.com/2009/01/10/minors-journey-on-a-murderous-path/" target="_blank" rel="noopener noreferrer">https://sherrizickefoose.wordpress.com/2009/01/10/minors-journey-on-a-murderous-path/</a></p>
+          </div>
+        </details>
+      </main>
+    </div>
+    <footer><a href="#top">Back to top</a></footer>
+  </div>
+  <script>
+    document.querySelectorAll('a.cite').forEach(function (link) {
+      link.addEventListener('click', function () {
+        document.getElementById('references').open = true;
+      });
+    });
+    window.addEventListener('beforeprint', function () {
+      document.getElementById('references').open = true;
+    });
+  </script>
+</body>
+</html>
